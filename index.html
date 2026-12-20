@@ -15,10 +15,9 @@
   <meta property="og:image:height" content="512">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:image" content="https://ascaveth.moe/assets/icons/social-preview.png">
-  <meta name="twitter:title" content="ascaveth.moe">
-  <meta name="twitter:description" content="アスカヴェス (Asukavu~esu/Ascaveth) // Welcome to ascaveth.moe">
+  <meta name="twitter:title" content="Angriawan Yevance Mailoa | Java Backend Engineer">
+  <meta name="twitter:description" content="Selected work in Java backend services, multi-tenant access control, and data migration.">
   <link rel="preconnect" href="https://ascaveth.s-ul.eu">
-  <link rel="preload" as="image" href="assets/now_loading.webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=1">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png?v=1">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
@@ -29,38 +28,98 @@
   <script src="lightbox.js" defer></script>
 </head>
 <body id="top">
-  <dialog class="intro-loader" aria-label="Loading portfolio">
-    <img src="assets/now_loading.webp" width="800" height="800" alt="" fetchpriority="high">
-  </dialog>
-  <script src="intro.js"></script>
   <a class="skip-link" href="#main">Skip to content</a>
   <nav aria-label="Main navigation">
     <a href="#top">Angriawan Yevance Mailoa</a>
     <div>
-      <a href="#about">About</a>
       <a href="#projects">Work</a>
+      <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </div>
   </nav>
   <main id="main">
-    <header>
-      <aside>
-        <a class="profile-photo-link" href="assets/profile/profile-full.webp" aria-label="View profile photo: Angriawan Yevance Mailoa">
-          <img class="profile-photo" src="assets/profile/profile-288.webp" srcset="assets/profile/profile-144.webp 144w, assets/profile/profile-288.webp 288w, assets/profile/profile-432.webp 432w" sizes="(max-width:700px) 96px, 144px" width="1500" height="2000" alt="Angriawan Yevance Mailoa" decoding="async">
-        </a>
-        <span>Angriawan Yevance Mailoa</span>
-        <p class="note">Backend Engineer<br>Jakarta, Indonesia</p>
-      </aside>
-      <div>
-        <h1>Backend services, access control, and the decisions behind them</h1>
-        <p class="intro">I build Java backend services and multi-tenant access control. Explore the work, the architecture decisions, and the community projects beyond it.</p>
-        <div class="hero-actions">
-          <a class="work-link" href="#projects">Read selected work</a>
-          <a class="resume-link" href="assets/resume/Vance_Resume.pdf" download="Vance_Resume.pdf">Download CV <span>(PDF)</span></a>
-        </div>
+    <header class="editorial-hero">
+      <div class="hero-heading">
+        <h1>Angriawan Yevance Mailoa</h1>
+        <p class="hero-role">Java backend engineer · Jakarta</p>
+      </div>
+      <p class="intro">I build Spring Boot services and design role-based access for multi-tenant systems.</p>
+      <a class="profile-photo-link" href="assets/profile/profile-full.webp" aria-label="View profile photo: Angriawan Yevance Mailoa">
+        <img class="profile-photo" src="assets/profile/profile-288.webp" srcset="assets/profile/profile-144.webp 144w, assets/profile/profile-288.webp 288w, assets/profile/profile-432.webp 432w" sizes="(max-width:700px) 64px, 180px" width="1500" height="2000" alt="Angriawan Yevance Mailoa" decoding="async">
+      </a>
+      <div class="hero-actions">
+        <a class="button work-link" href="#projects">Read selected work</a>
+        <a class="resume-link" href="assets/resume/Vance_Resume.pdf" download="Vance_Resume.pdf">Download CV</a>
       </div>
     </header>
+    <section id="projects" aria-labelledby="selected-work">
+      <div class="work-heading">
+        <h2 id="selected-work">Selected work</h2>
+        <div class="work-index" role="navigation" aria-label="Browse projects">
+          <a href="#software-factory">Software Factory</a>
+          <a href="#user-management">User Management</a>
+          <a href="#database-migration">Migration</a>
+        </div>
+      </div>
+      <section class="project" aria-labelledby="software-factory">
+        <div>
+          <h3 id="software-factory">Software Factory</h3>
+          <p class="project-context">EKSAD Technology / AI-assisted development platform</p>
+          <p>I built backend services for project access and agent conversations, and integrated GitLab through MCP.</p>
+          <p>I defined the service boundaries, data ownership, and failure handling, then documented those decisions in ADRs and service documentation.</p>
+          <details>
+            <summary>Sessions, artifacts &amp; delivery</summary>
+            <p>In the Agent Adapter, I implemented Hermes sessions and handled artifact context. I also built artifact storage with retries and retention, plus notifications and magic-link emails.</p>
+          </details>
+        </div>
+        <figure class="project-figure" aria-labelledby="service-boundaries">
+          <figcaption id="service-boundaries">Software Factory service boundaries</figcaption>
+          <dl class="service-boundaries">
+            <dt>Portal</dt>
+            <dd>Project access and agent conversations</dd>
+            <dt>Agent Adapter</dt>
+            <dd>Hermes sessions and artifact context</dd>
+            <dt>Notifications</dt>
+            <dd>Magic-link emails</dd>
+          </dl>
+        </figure>
+      </section>
+      <section class="project" aria-labelledby="user-management">
+        <div>
+          <h3 id="user-management">User Management Platform</h3>
+          <p class="project-context">EKSAD Technology / Identity &amp; access</p>
+          <p>I built role hierarchies and multi-tenant access control in a service integrated with Keycloak.</p>
+          <p>The requesting user's access level determined which permissions they could see. I wrote tests for permission guards and data retention.</p>
+          <details>
+            <summary>Authentication &amp; tenant provisioning</summary>
+            <p>I implemented authentication and tenant provisioning. I used MapStruct to map display names across services.</p>
+          </details>
+        </div>
+        <div class="project-scenario">
+          <h4>Tenant isolation scenario</h4>
+          <p>A tenant admin requests a record. The service checks their membership and permissions, then looks for the record within that tenant.</p>
+          <p>Verify that an authorized request succeeds and that access is denied for another tenant's record, an unauthorized tenant selection, or revoked membership.</p>
+        </div>
+      </section>
+      <section class="project" aria-labelledby="database-migration">
+        <div>
+          <h3 id="database-migration">Legacy database migration</h3>
+          <p class="project-context">Bollore Logistics Indonesia / Data migration</p>
+          <p class="project-result"><strong>3 hours to 1 hour</strong> per transfer cycle</p>
+          <p>I merged two Microsoft Access databases into PostgreSQL using ETL. Batch Script and Visual Basic automated the migration.</p>
+        </div>
+        <figure class="project-figure" data-picture aria-labelledby="migration-timing">
+          <figcaption id="migration-timing">Data transfer time per cycle</figcaption>
+          <dl class="transfer-times">
+            <dt>Before automation</dt>
+            <dd><span class="transfer-bar" aria-hidden="true"></span>3 hours</dd>
+            <dt>After automation</dt>
+            <dd><span class="transfer-bar" aria-hidden="true"></span>1 hour</dd>
+          </dl>
+        </figure>
+      </section>
+    </section>
     <section class="essay" id="about">
       <div>
         <h2>About</h2>
@@ -81,51 +140,6 @@
           <p>Other academic projects included a COVID-19 dashboard in Power BI and a Tetris game using JavaFX and Java Swing.</p>
         </details>
       </div>
-    </section>
-    <section id="projects">
-      <div>
-        <h2>Selected work</h2>
-      </div>
-      <article class="project">
-        <div>
-          <h3>Software Factory</h3>
-          <p class="project-context">EKSAD Technology / AI-assisted development platform</p>
-          <p>I built backend services for project access and agent conversations, and integrated GitLab through MCP.</p>
-          <p>I defined the service boundaries, data ownership, and failure handling, then documented those decisions in ADRs and service documentation.</p>
-          <details>
-            <summary>Sessions, artifacts &amp; delivery</summary>
-            <p>In the Agent Adapter, I implemented Hermes sessions and handled artifact context. I also built artifact storage with retries and retention, plus notifications and magic-link emails.</p>
-          </details>
-        </div>
-        <aside class="note">Service boundaries<p>Portal manages access and conversations. Agent Adapter handles sessions and context. Notifications delivers magic-link emails.</p></aside>
-      </article>
-      <article class="project">
-        <div>
-          <h3>User Management Platform</h3>
-          <p class="project-context">EKSAD Technology / Identity &amp; access</p>
-          <p>I built role hierarchies and multi-tenant access control in a service integrated with Keycloak.</p>
-          <p>The requesting user's access level determined which permissions they could see. I wrote tests for permission guards and data retention.</p>
-          <details>
-            <summary>Authentication &amp; tenant provisioning</summary>
-            <p>I implemented authentication and tenant provisioning. I used MapStruct to map display names across services.</p>
-          </details>
-          <details>
-            <summary>Tenant isolation scenario</summary>
-            <p>A tenant administrator needs to manage their own tenant without accessing another tenant’s records.</p>
-            <p>Verify membership and permissions for the selected tenant, then use that verified tenant context to access records. A tenant ID in a request selects a tenant; it does not establish access.</p>
-            <p>Verification should cover authorized requests, another tenant’s record ID, a modified tenant selector, and revoked tenant membership.</p>
-          </details>
-        </div>
-        <aside class="note">Access boundary<p>A tenant ID selects a tenant; membership and permissions establish access.</p></aside>
-      </article>
-      <article class="project">
-        <div>
-          <h3>Legacy database migration</h3>
-          <p class="project-context">Bollore Logistics Indonesia / Data migration</p>
-          <p>I merged two Microsoft Access databases into PostgreSQL using ETL. Batch Script and Visual Basic automated the migration.</p>
-        </div>
-        <aside class="note">Data-transfer time per cycle<p>3 hours before automation.<br>1 hour after automation.</p></aside>
-      </article>
     </section>
     <section class="essay experience" id="experience">
       <div>
@@ -160,8 +174,8 @@
         <article class="role">
           <h3>osu! competition &amp; community</h3>
           <p class="role-period">Indonesia Community Helper / September 2015 to December 2023</p>
-          <p>In the osu! community, I go by Ascaveth. I represented Indonesia at the <a href="https://osu.ppy.sh/wiki/en/Tournaments/OWC/2019">osu! World Cup in 2019</a>. Together with a community organizing team, I hosted the <a href="https://osu.ppy.sh/wiki/en/Tournaments/AIT/2022">Ascaveth Invitational Tournament 2022</a> and <a href="https://osu.ppy.sh/wiki/en/Tournaments/AIT/2023">Ascaveth Invitational Tournament 2023</a>.</p>
-          <p>I also helped manage osu! Indonesia and OREJA, and organized tournaments online and in person.</p>
+          <p>I play osu! as Ascaveth and represented Indonesia at the <a href="https://osu.ppy.sh/wiki/en/Tournaments/OWC/2019">2019 World Cup</a>. As a community helper, I helped run osu! Indonesia and OREJA and organized tournaments online and in person.</p>
+          <p>I worked with a community team to host the Ascaveth Invitational Tournament in <a href="https://osu.ppy.sh/wiki/en/Tournaments/AIT/2022">2022</a> and <a href="https://osu.ppy.sh/wiki/en/Tournaments/AIT/2023">2023</a>. The photos include both closing ceremonies and an osu! Indonesia meetup at Comic Frontier.</p>
           <div class="photo-gallery" data-carousel>
             <figure><a href="https://ascaveth.s-ul.eu/EoLGI2WE" aria-label="View full-size photo: Participants at the Ascaveth Invitational Tournament 2023 closing ceremony"><img src="https://ascaveth.s-ul.eu/EoLGI2WE" srcset="https://ascaveth.s-ul.eu/ZHiH2vd8 640w, https://ascaveth.s-ul.eu/EoLGI2WE 1280w" sizes="(max-width:700px) calc(100vw - 40px), (max-width:960px) calc(100vw - 212px), (max-width:1040px) calc(100vw - 280px), 760px" width="1280" height="720" alt="Participants at the Ascaveth Invitational Tournament 2023 closing ceremony" loading="lazy" decoding="async"></a><figcaption>Ascaveth Invitational Tournament 2023 closing ceremony, 9 December 2023.</figcaption></figure>
             <figure><a href="https://ascaveth.s-ul.eu/S1gYMRjq" aria-label="View full-size photo: Participants at the Ascaveth Invitational Tournament 2022 closing ceremony"><img src="https://ascaveth.s-ul.eu/S1gYMRjq" srcset="https://ascaveth.s-ul.eu/LjyHO0zF 640w, https://ascaveth.s-ul.eu/S1gYMRjq 1280w" sizes="(max-width:700px) calc(100vw - 40px), (max-width:960px) calc(100vw - 212px), (max-width:1040px) calc(100vw - 280px), 760px" width="1280" height="719" alt="Participants at the Ascaveth Invitational Tournament 2022 closing ceremony" loading="lazy" decoding="async"></a><figcaption>Ascaveth Invitational Tournament 2022 closing ceremony, 6 September 2022.</figcaption></figure>
@@ -171,7 +185,7 @@
         <article class="role">
           <h3>Comic Frontier</h3>
           <p class="role-period">Documentation Assistant / Comic Frontier 15 &amp; 16, 2022–2023</p>
-          <p>I photographed and filmed the events for event reports.</p>
+          <p>I took photos and recorded video for the Comic Frontier event reports. The gallery includes our documentation team, the artists’ booths, and the hall after closing.</p>
           <div class="photo-gallery" data-carousel>
             <figure><a href="https://ascaveth.s-ul.eu/OIb9yArS" aria-label="View full-size photo: Comic Frontier 15 documentation team group photo"><img src="https://ascaveth.s-ul.eu/OIb9yArS" srcset="https://ascaveth.s-ul.eu/cIen233s 640w, https://ascaveth.s-ul.eu/OIb9yArS 1280w" sizes="(max-width:700px) calc(100vw - 40px), (max-width:960px) calc(100vw - 212px), (max-width:1040px) calc(100vw - 280px), 760px" width="1280" height="853" alt="Comic Frontier 15 documentation team group photo" loading="lazy" decoding="async"></a><figcaption>Comic Frontier 15 documentation team, ICE BSD, September 2022.</figcaption></figure>
             <figure><a href="https://ascaveth.s-ul.eu/0Xw3IeTm" aria-label="View full-size photo: Comic Frontier 16 documentation team group photo"><img src="https://ascaveth.s-ul.eu/0Xw3IeTm" srcset="https://ascaveth.s-ul.eu/0keD0DbM 640w, https://ascaveth.s-ul.eu/0Xw3IeTm 1280w" sizes="(max-width:700px) calc(100vw - 40px), (max-width:960px) calc(100vw - 212px), (max-width:1040px) calc(100vw - 280px), 760px" width="1280" height="720" alt="Comic Frontier 16 documentation team group photo" loading="lazy" decoding="async"></a><figcaption>Comic Frontier 16 documentation team, ICE BSD, May 2023.</figcaption></figure>
@@ -185,7 +199,7 @@
     </section>
     <section class="contact" id="contact">
       <div>
-        <h2>Have something in mind?</h2>
+        <h2>Get in touch</h2>
       </div>
       <div class="contact-links">
         <a href="mailto:angyevance@gmail.com">angyevance@gmail.com</a>
