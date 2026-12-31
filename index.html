@@ -28,7 +28,7 @@
   <script src="lightbox.js" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to Content</a>
   <nav aria-label="Main navigation">
     <a href="#top">Angriawan Yevance Mailoa</a>
     <div>
@@ -42,39 +42,51 @@
     <header class="editorial-hero">
       <div class="hero-heading">
         <h1>Angriawan Yevance Mailoa</h1>
-        <p class="hero-role">Java backend engineer · Jakarta</p>
+        <p class="hero-role">Java Backend Engineer · Jakarta</p>
       </div>
       <p class="intro">I build Spring Boot services and design role-based access for multi-tenant systems.</p>
       <a class="profile-photo-link" href="assets/profile/profile-full.webp" aria-label="View profile photo: Angriawan Yevance Mailoa">
         <img class="profile-photo" src="assets/profile/profile-288.webp" srcset="assets/profile/profile-144.webp 144w, assets/profile/profile-288.webp 288w, assets/profile/profile-432.webp 432w" sizes="(max-width:700px) 64px, 180px" width="1500" height="2000" alt="Angriawan Yevance Mailoa" decoding="async">
       </a>
       <div class="hero-actions">
-        <a class="button work-link" href="#projects">Read selected work</a>
+        <a class="button work-link" href="#projects">Read Selected Work</a>
         <a class="resume-link" href="assets/resume/Vance_Resume.pdf" download="Vance_Resume.pdf">Download CV</a>
       </div>
     </header>
     <section id="projects" aria-labelledby="selected-work">
       <div class="work-heading">
-        <h2 id="selected-work">Selected work</h2>
+        <h2 id="selected-work">Selected Work</h2>
         <div class="work-index" role="navigation" aria-label="Browse projects">
+          <a href="#prohace">Prohace</a>
           <a href="#software-factory">Software Factory</a>
           <a href="#user-management">User Management</a>
           <a href="#database-migration">Migration</a>
         </div>
       </div>
+      <section class="project" aria-labelledby="prohace">
+        <div>
+          <h3 id="prohace">Prohace</h3>
+          <p class="project-context">EKSAD Technology / Recruitment and Onboarding Platform for TAB</p>
+          <p>I built Quarkus REST APIs that create employee records after hiring approval and send hiring outcomes back to REKRUTAJA.</p>
+        </div>
+        <div class="project-scenario">
+          <h4>Excel Imports and Hiring Letters</h4>
+          <p>I added row-level validation feedback for Excel imports and restricted uploads by company. I also enabled PDF previews and email signing for hiring letters.</p>
+        </div>
+      </section>
       <section class="project" aria-labelledby="software-factory">
         <div>
           <h3 id="software-factory">Software Factory</h3>
-          <p class="project-context">EKSAD Technology / AI-assisted development platform</p>
-          <p>I built backend services for project access and agent conversations, and integrated GitLab through MCP.</p>
+          <p class="project-context">EKSAD Technology / Platform for Building and Managing AI Agents</p>
+          <p>I restricted project access by team membership and agent permissions, built APIs for agent conversations, and integrated GitLab through MCP.</p>
           <p>I defined the service boundaries, data ownership, and failure handling, then documented those decisions in ADRs and service documentation.</p>
           <details>
-            <summary>Sessions, artifacts &amp; delivery</summary>
-            <p>In the Agent Adapter, I implemented Hermes sessions and handled artifact context. I also built artifact storage with retries and retention, plus notifications and magic-link emails.</p>
+            <summary>Sessions, Artifacts &amp; Delivery</summary>
+            <p>I centralized artifact save retries in the Agent Adapter so callers could recover from storage failures without writing their own retry logic. I also defined retention rules for Hermes sessions and built notifications and magic-link emails.</p>
           </details>
         </div>
         <figure class="project-figure" aria-labelledby="service-boundaries">
-          <figcaption id="service-boundaries">Software Factory service boundaries</figcaption>
+          <figcaption id="service-boundaries">Software Factory Service Boundaries</figcaption>
           <dl class="service-boundaries">
             <dt>Portal</dt>
             <dd>Project access and agent conversations</dd>
@@ -88,53 +100,83 @@
       <section class="project" aria-labelledby="user-management">
         <div>
           <h3 id="user-management">User Management Platform</h3>
-          <p class="project-context">EKSAD Technology / Identity &amp; access</p>
+          <p class="project-context">EKSAD Technology / Identity &amp; Access</p>
           <p>I built role hierarchies and multi-tenant access control in a service integrated with Keycloak.</p>
           <p>The requesting user's access level determined which permissions they could see. I wrote tests for permission guards and data retention.</p>
           <details>
-            <summary>Authentication &amp; tenant provisioning</summary>
+            <summary>Authentication &amp; Tenant Provisioning</summary>
             <p>I implemented authentication and tenant provisioning. I used MapStruct to map display names across services.</p>
           </details>
         </div>
         <div class="project-scenario">
-          <h4>Tenant isolation scenario</h4>
+          <h4>Tenant Isolation Scenario</h4>
           <p>A tenant admin requests a record. The service checks their membership and permissions, then looks for the record within that tenant.</p>
           <p>Verify that an authorized request succeeds and that access is denied for another tenant's record, an unauthorized tenant selection, or revoked membership.</p>
         </div>
       </section>
       <section class="project" aria-labelledby="database-migration">
         <div>
-          <h3 id="database-migration">Legacy database migration</h3>
-          <p class="project-context">Bollore Logistics Indonesia / Data migration</p>
+          <h3 id="database-migration">Legacy Database Migration</h3>
+          <p class="project-context">Bollore Logistics Indonesia / Data Migration</p>
           <p class="project-result"><strong>3 hours to 1 hour</strong> per transfer cycle</p>
           <p>I merged two Microsoft Access databases into PostgreSQL using ETL. Batch Script and Visual Basic automated the migration.</p>
         </div>
         <figure class="project-figure" data-picture aria-labelledby="migration-timing">
-          <figcaption id="migration-timing">Data transfer time per cycle</figcaption>
+          <figcaption id="migration-timing">Data Transfer Time per Cycle</figcaption>
           <dl class="transfer-times">
-            <dt>Before automation</dt>
+            <dt>Before Automation</dt>
             <dd><span class="transfer-bar" aria-hidden="true"></span>3 hours</dd>
-            <dt>After automation</dt>
+            <dt>After Automation</dt>
             <dd><span class="transfer-bar" aria-hidden="true"></span>1 hour</dd>
           </dl>
         </figure>
       </section>
     </section>
+    <section aria-labelledby="projects-and-open-source">
+      <div class="work-heading">
+        <h2 id="projects-and-open-source">Projects &amp; Open Source</h2>
+      </div>
+      <section class="project" aria-labelledby="osu-mappool-analyzer">
+        <div>
+          <h3 id="osu-mappool-analyzer">osu! Mappool Analyzer</h3>
+          <p class="project-context">Personal Project / Go and REST APIs</p>
+          <p>I built a tool that parses osu! beatmaps and checks whether a tournament's map pool is balanced and gets harder across stages.</p>
+          <p><a href="https://github.com/Ascaveth/osu-mappool-analyzer">View the osu! Mappool Analyzer Repository</a></p>
+        </div>
+        <div class="project-scenario">
+          <h4>Google Sheets Import</h4>
+          <p>Organizers can review invalid rows and see which beatmaps will be replaced before saving. If the batch fails, the existing pool stays intact.</p>
+          <p><a href="https://github.com/Ascaveth/osu-mappool-analyzer/pull/50">Read the Google Sheets Import PR</a></p>
+        </div>
+      </section>
+      <section class="project" aria-labelledby="dbdelve">
+        <div>
+          <h3 id="dbdelve">DBDelve</h3>
+          <p class="project-context">Open-Source Database Client / Rust and PostgreSQL</p>
+          <p>Five of my pull requests were merged. I fixed how the editor splits PostgreSQL <code>DO</code> blocks and added Markdown, Unicode, and ASCII formats for copying query results.</p>
+        </div>
+        <div class="project-scenario">
+          <h4>Merged Pull Requests</h4>
+          <p><a href="https://github.com/ShayanAbbas1/dbdelve/pull/426">Run PostgreSQL DO Blocks as One Statement</a></p>
+          <p><a href="https://github.com/ShayanAbbas1/dbdelve/pull/209">Copy Query Results as Formatted Tables</a></p>
+        </div>
+      </section>
+    </section>
     <section class="essay" id="about">
       <div>
         <h2>About</h2>
-        <p>I'm a backend engineer with 4+ years of experience. My work covers dealer operations, internal business systems, and platforms for AI-assisted software development.</p>
+        <p>I'm a Java Backend Engineer with 4+ years of software development experience. I build REST APIs for hiring automation, external system integrations, and multi-tenant access control.</p>
         <p>Outside backend work, I'm interested in photography, cinematography, and Japanese culture.</p>
         <dl class="technical-focus">
-          <dt>Backend services</dt>
-          <dd>Java, Spring Boot, REST APIs, MCP, MapStruct</dd>
-          <dt>Identity &amp; access</dt>
+          <dt>Backend Services</dt>
+          <dd>Java, Spring Boot, Quarkus, REST APIs, MCP, MapStruct</dd>
+          <dt>Identity &amp; Access</dt>
           <dd>Keycloak, multi-tenant access control</dd>
-          <dt>Data engineering</dt>
+          <dt>Data Engineering</dt>
           <dd>PostgreSQL, Oracle SQL, MySQL, ETL</dd>
         </dl>
         <details>
-          <summary>Education &amp; earlier projects</summary>
+          <summary>Education &amp; Earlier Projects</summary>
           <p>Bachelor's degree in Information Systems, Tarumanagara University, 2018 to 2022. GPA: 3.64.</p>
           <p>My thesis was a payroll dashboard built with PHP and MySQL. <a href="https://doi.org/10.24912/ijaste.v1.i2.403-410">Read the published paper</a>.</p>
           <p>Other academic projects included a COVID-19 dashboard in Power BI and a Tetris game using JavaFX and Java Swing.</p>
@@ -148,7 +190,8 @@
           <h3>Backend Engineer</h3>
           <p>PT. Tiga Daya Digital (EKSAD Technology)</p>
           <p class="role-period">September 2024 to present / Jakarta</p>
-          <p>I build backend services, implement access control, and document architecture decisions. I also developed document workflows for Nagamas One System and planned work breakdowns, timelines, and budgets for a small engineering team.</p>
+          <p>For Nagamas One System, I defined the release scope for dealer document workflows, resolved API contract mismatches, and reviewed the team's pull requests. We delivered the agreed scope on time.</p>
+          <p>When a document workflow failed in production, I traced it through application logs and database records. I coordinated the fix and data recovery, verified that the workflow completed, and added a regression test.</p>
         </article>
         <article class="role">
           <h3>Junior Application Developer</h3>
@@ -170,9 +213,9 @@
     </section>
     <section class="essay" id="community">
       <div>
-        <h2>Community &amp; interests</h2>
+        <h2>Community &amp; Interests</h2>
         <article class="role">
-          <h3>osu! competition &amp; community</h3>
+          <h3>osu! Competition &amp; Community</h3>
           <p class="role-period">Indonesia Community Helper / September 2015 to December 2023</p>
           <p>I play osu! as Ascaveth and represented Indonesia at the <a href="https://osu.ppy.sh/wiki/en/Tournaments/OWC/2019">2019 World Cup</a>. As a community helper, I helped run osu! Indonesia and OREJA and organized tournaments online and in person.</p>
           <p>I worked with a community team to host the Ascaveth Invitational Tournament in <a href="https://osu.ppy.sh/wiki/en/Tournaments/AIT/2022">2022</a> and <a href="https://osu.ppy.sh/wiki/en/Tournaments/AIT/2023">2023</a>. The photos include both closing ceremonies and an osu! Indonesia meetup at Comic Frontier.</p>
@@ -199,7 +242,7 @@
     </section>
     <section class="contact" id="contact">
       <div>
-        <h2>Get in touch</h2>
+        <h2>Get in Touch</h2>
       </div>
       <div class="contact-links">
         <a href="mailto:angyevance@gmail.com">angyevance@gmail.com</a>
@@ -211,7 +254,7 @@
   </main>
   <footer>
     <span>Angriawan Yevance Mailoa</span>
-    <a href="#top">Back to top</a>
+    <a href="#top">Back to Top</a>
   </footer>
 </body>
 </html>
